@@ -4,6 +4,20 @@ Windows 11 x64용 일반 텍스트·Markdown 편집기입니다. 두 문서를 �
 
 **[TwoEditor 1.0.2 설치 파일 다운로드 · ZIP](https://github.com/at24hz/TwoEditor-Releases/releases/download/v1.0.2/TwoEditor-1.0.2-Setup-x64.zip)** · [최신 릴리스](https://github.com/at24hz/TwoEditor-Releases/releases/latest) · [모든 버전](https://github.com/at24hz/TwoEditor-Releases/releases)
 
+## 실행 화면
+
+### 두 문서를 나란히 보기 · 다크 모드
+
+왼쪽에서 여행 일정을 보며 오른쪽에서 준비물을 확인합니다. 오른쪽 탭만 114%로 확대해도 왼쪽 문서는 100%를 유지합니다.
+
+![TwoEditor 다크 모드에서 여행 계획과 준비물 체크리스트를 좌우로 나눈 화면. 하단에 오른쪽 탭의 배율 114%가 표시됩니다.](screenshots/split-dark.png)
+
+### 목차로 이동하며 Markdown 편집하기 · 라이트 모드
+
+왼쪽 목차에서 제목을 선택하면 해당 위치로 이동합니다. 본문에서는 목록과 표에 서식이 적용된 모습을 보며 편집할 수 있습니다.
+
+![TwoEditor 라이트 모드에서 목차와 함께 제주도 여행 계획의 목록과 일정표를 편집하는 화면](screenshots/outline-light.png)
+
 ## 설치 방법
 
 1. 위의 설치 파일을 다운로드한 뒤 ZIP 파일의 압축을 풉니다.
