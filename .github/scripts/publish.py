@@ -1,5 +1,4 @@
 """검증한 설치 파일만 공개한다. 임시 전달 브랜치의 코드는 실행하지 않는다."""
-import base64
 import hashlib
 import json
 import os
@@ -97,45 +96,62 @@ def check_asset(release, path, digest):
             "같은 버전에 다른 파일이 있습니다. 기존 공개 파일을 보존합니다.")
 
 
+def update_docs(head, docs, tag):
+    # 임시 브랜치의 파일이나 이력은 main에 합치지 않는다.
+    entries = [{"path": name, "mode": "100644", "type": "blob", "content": text}
+               for name, text in docs.items()]
+    tree = api("git/trees", {"base_tree": git("rev-parse", "HEAD^{tree}").decode().strip(), "tree": entries})
+    commit = api("git/commits", {"parents": [head], "tree": tree["sha"],
+                                 "message": f"TwoEditor {tag} 한영 다운로드 안내 갱신"})
+    api("git/refs/heads/main", {"sha": commit["sha"], "force": False}, "PATCH")
+    return commit["sha"]
+
+
+def prepare_draft(tag, digest, path):
+    refs = api(f"git/matching-refs/tags/{tag}")
+    require(not any(r["ref"] == "refs/tags/" + tag for r in refs), "이미 등록된 버전입니다.")
+    body = notes(tag, digest, path.name)
+    title = f"TwoEditor {tag[1:]}"
+
+    def find():
+        return [r for r in api("releases?per_page=100") if r["tag_name"] == tag and r["draft"]]
+
+    drafts = find()
+    if not drafts:
+        subprocess.run(["gh", "release", "create", tag, str(path), "--repo", REPO,
+                        "--target", "main", "--draft", "--title", title, "--notes", body], check=True)
+        drafts = find()
+    require(len(drafts) == 1, "초안 확인 필요")
+    draft = drafts[0]
+    require(draft["name"] == title and (draft["body"] or "").replace("\r\n", "\n").strip() == body.strip(),
+            "직접 작성한 초안은 자동으로 변경하지 않습니다.")
+    check_asset(draft, path, digest)
+    return draft["id"]
+
+
 def publish(tag, digest, path):
     latest = api("releases/latest")
     require(version(tag) >= version(latest["tag_name"]), "이미 더 최신 버전이 공개되어 있습니다.")
     head = git("rev-parse", "HEAD").decode().strip()
     docs = {name: Path(name).read_text(encoding="utf-8") for name in DOCS}
     updated = {name: update(text, tag) for name, text in docs.items()}
-    # 공개 문서만 커밋한다. 전달 ZIP과 임시 브랜치 이력은 main에 합치지 않는다.
-    target = head
     if latest["tag_name"] == tag:
         check_asset(latest, path, digest)
-        if updated == docs:
-            print("동일한 파일과 안내가 이미 공개되어 있습니다.", latest["html_url"])
-            return
-        target = api(f"commits/{tag}")["sha"]
-        require(head == api(f"git/commits/{target}")["parents"][0]["sha"],
-                "공개 문서 복구 전 main 확인 필요")
-        for name, text in updated.items():
-            content = api(f"contents/{name}?ref={target}")
-            require(base64.b64decode(content["content"]).decode() == text, "태그의 안내 문서가 다릅니다.")
-    else:
-        entries = [{"path": name, "mode": "100644", "type": "blob", "content": text}
-                   for name, text in updated.items()]
-        tree = api("git/trees", {"base_tree": git("rev-parse", "HEAD^{tree}").decode().strip(), "tree": entries})
-        commit = api("git/commits", {"parents": [head], "tree": tree["sha"],
-                                     "message": f"TwoEditor {tag} 한영 다운로드 안내 갱신"})
-        target = commit["sha"]
-        # 기존 태그 또는 다른 초안과 충돌하면 덮어쓰지 않고 중단한다.
-        refs = api(f"git/matching-refs/tags/{tag}")
-        require(not any(r["ref"] == "refs/tags/" + tag for r in refs), "이미 등록된 버전입니다.")
-        subprocess.run(["gh", "release", "create", tag, str(path), "--repo", REPO,
-                        "--target", target, "--draft", "--title", f"TwoEditor {tag[1:]}",
-                        "--notes", notes(tag, digest, path.name)], check=True)
-        drafts = [r for r in api("releases?per_page=100") if r["tag_name"] == tag and r["draft"]]
-        require(len(drafts) == 1, "초안 확인 필요")
-        check_asset(drafts[0], path, digest)
-        api(f"releases/{drafts[0]['id']}", {"draft": False, "make_latest": "true"}, "PATCH")
-        check_asset(api(f"releases/tags/{tag}"), path, digest)
-    api("git/refs/heads/main", {"sha": target, "force": False}, "PATCH")
-    print(f"https://github.com/{REPO}/releases/tag/{tag}")
+        if updated != docs:
+            update_docs(head, updated, tag)
+        print("같은 버전의 기존 릴리스를 유지합니다.", latest["html_url"])
+        return
+
+    draft_id = prepare_draft(tag, digest, path)
+    # GITHUB_TOKEN으로 태그를 생성할 때는 공개 main의 최신 커밋을 사용한다.
+    if updated != docs:
+        head = update_docs(head, updated, tag)
+    require(api("git/ref/heads/main")["object"]["sha"] == head, "main이 변경되어 게시를 중단합니다.")
+    release = api(f"releases/{draft_id}", {"target_commitish": head, "draft": False,
+                                          "make_latest": "true"}, "PATCH")
+    require(not release["draft"] and release["tag_name"] == tag, "게시 결과 확인 필요")
+    check_asset(release, path, digest)
+    print(release["html_url"])
 
 
 if __name__ == "__main__":
