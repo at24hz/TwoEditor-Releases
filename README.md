@@ -1,8 +1,16 @@
 # TwoEditor
 
+**한국어** · [English](README.en.md)
+
 Windows 11 x64용 일반 텍스트·Markdown 편집기입니다. 두 문서를 나란히 열고 탭마다 글자 크기를 따로 조절할 수 있습니다.
 
-**[TwoEditor 1.0.2 설치 파일 다운로드 · ZIP](https://github.com/at24hz/TwoEditor-Releases/releases/download/v1.0.2/TwoEditor-1.0.2-Setup-x64.zip)** · [최신 릴리스](https://github.com/at24hz/TwoEditor-Releases/releases/latest) · [모든 버전](https://github.com/at24hz/TwoEditor-Releases/releases)
+**[TwoEditor 1.1.0 설치 파일 다운로드 · ZIP](https://github.com/at24hz/TwoEditor-Releases/releases/download/v1.1.0/TwoEditor-1.1.0-Setup-x64.zip)** · [최신 릴리스](https://github.com/at24hz/TwoEditor-Releases/releases/latest) · [모든 버전](https://github.com/at24hz/TwoEditor-Releases/releases)
+
+## 표시 언어 변경
+
+`Ctrl+,`를 눌러 **설정 → 일반 → 언어**에서 한국어, English, 日本語, Русский, 简体中文, 繁體中文 중 하나를 선택하세요. 열려 있는 문서를 유지하면서 화면에 바로 적용되며 다음 실행에도 선택한 언어가 유지됩니다.
+
+**시스템 기본**은 Windows 표시 언어를 따릅니다. 지원하지 않는 언어에서는 영어로 표시합니다. 설치 언어는 앱 언어와 따로 선택할 수 있고, 파일 선택 창의 기본 버튼은 Windows 표시 언어를 따릅니다.
 
 ## 실행 화면
 
@@ -21,11 +29,11 @@ Windows 11 x64용 일반 텍스트·Markdown 편집기입니다. 두 문서를 �
 ## 설치 방법
 
 1. 위의 설치 파일을 다운로드한 뒤 ZIP 파일의 압축을 풉니다.
-2. `TwoEditor-Setup-x64.exe`를 실행합니다.
+2. `TwoEditor-Setup-x64.exe`를 실행하고 설치 언어를 선택합니다.
 3. Microsoft .NET 10 Desktop Runtime x64 또는 Microsoft Edge WebView2 Runtime이 없으면 안내에 따라 설치합니다. 이 경우 인터넷 연결이 필요합니다.
 4. 설치가 끝나면 Windows 시작 메뉴에서 **TwoEditor**를 엽니다.
 
-설치 파일에는 코드 서명이 없습니다. ZIP 파일의 SHA-256 값은 [1.0.2 릴리스 안내](https://github.com/at24hz/TwoEditor-Releases/releases/tag/v1.0.2)에서 확인할 수 있습니다.
+설치 파일에는 코드 서명이 없습니다. ZIP 파일의 SHA-256 값은 [1.1.0 릴리스 안내](https://github.com/at24hz/TwoEditor-Releases/releases/tag/v1.1.0)에서 확인할 수 있습니다.
 
 ## 주요 기능
 
