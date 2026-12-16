@@ -1,0 +1,37 @@
+name: TwoEditor 설치 파일 공개
+on:
+  push:
+    branches: ['delivery/**']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'at24hz/TwoEditor-Releases' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    concurrency:
+      group: twoeditor-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: 전달 파일 검사 및 한영 다운로드 페이지와 릴리스 갱신
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish.py
+      - name: 이번 실행에 사용한 임시 브랜치만 정리
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^delivery/v[0-9]+\.[0-9]+\.[0-9]+/[0-9a-f]{64}/[0-9]+-[0-9]+$ ]] || exit 1
+          ref="repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME"
+          if [[ "$(gh api "$ref" --jq '.object.sha')" == "$GITHUB_SHA" ]]; then
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
+          fi
