@@ -4,7 +4,7 @@
 
 TwoEditor is a plain text and Markdown editor for Windows 11 x64. Open two documents side by side, change the zoom in each tab, and pick up where you left off.
 
-**[Download TwoEditor 2.0.0 for Windows 11 x64 (ZIP)](https://github.com/at24hz/TwoEditor-Releases/releases/download/v2.0.0/TwoEditor-2.0.0-Setup-x64.zip)** · [Release notes and SHA-256](https://github.com/at24hz/TwoEditor-Releases/releases/tag/v2.0.0) · [All versions](https://github.com/at24hz/TwoEditor-Releases/releases)
+**[Download TwoEditor 2.0.2 for Windows 11 x64 (ZIP)](https://github.com/at24hz/TwoEditor-Releases/releases/download/v2.0.2/TwoEditor-2.0.2-Setup-x64.zip)** · [Release notes and SHA-256](https://github.com/at24hz/TwoEditor-Releases/releases/tag/v2.0.2) · [All versions](https://github.com/at24hz/TwoEditor-Releases/releases)
 
 ## Choose your language
 
