@@ -4,7 +4,7 @@
 
 Windows 11 x64용 일반 텍스트·Markdown 편집기입니다. 두 문서를 나란히 열고 탭마다 글자 크기를 따로 조절할 수 있습니다.
 
-**[TwoEditor 1.1.0 설치 파일 다운로드 · ZIP](https://github.com/at24hz/TwoEditor-Releases/releases/download/v1.1.0/TwoEditor-1.1.0-Setup-x64.zip)** · [최신 릴리스](https://github.com/at24hz/TwoEditor-Releases/releases/latest) · [모든 버전](https://github.com/at24hz/TwoEditor-Releases/releases)
+**[TwoEditor 2.0.0 설치 파일 다운로드 · ZIP](https://github.com/at24hz/TwoEditor-Releases/releases/download/v2.0.0/TwoEditor-2.0.0-Setup-x64.zip)** · [최신 릴리스](https://github.com/at24hz/TwoEditor-Releases/releases/latest) · [모든 버전](https://github.com/at24hz/TwoEditor-Releases/releases)
 
 ## 표시 언어 변경
 
@@ -33,7 +33,7 @@ Windows 11 x64용 일반 텍스트·Markdown 편집기입니다. 두 문서를 �
 3. Microsoft .NET 10 Desktop Runtime x64 또는 Microsoft Edge WebView2 Runtime이 없으면 안내에 따라 설치합니다. 이 경우 인터넷 연결이 필요합니다.
 4. 설치가 끝나면 Windows 시작 메뉴에서 **TwoEditor**를 엽니다.
 
-설치 파일에는 코드 서명이 없습니다. ZIP 파일의 SHA-256 값은 [1.1.0 릴리스 안내](https://github.com/at24hz/TwoEditor-Releases/releases/tag/v1.1.0)에서 확인할 수 있습니다.
+설치 파일에는 코드 서명이 없습니다. ZIP 파일의 SHA-256 값은 [2.0.0 릴리스 안내](https://github.com/at24hz/TwoEditor-Releases/releases/tag/v2.0.0)에서 확인할 수 있습니다.
 
 ## 주요 기능
 
